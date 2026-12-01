@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha Chandrasekaran</title>
+<meta name="description" content="Mechanical engineer. I like making things, figuring out how they work, and learning as I go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a story. Me first (a flight path from India to the USA behind the name, a photo cluster you can open), then the path so far, then the projects. */
+:root{
+  --paper:#FFF6F9; --card:#FFFFFF; --ink:#141012; --muted:#5E5257; --line:#EED9E1; --tint:#FBE4EC;
+  --rasp:#C8124F; --rasp-soft:#F7C9D9; --on-rasp:#FFFFFF; --tape:#FFF0C9; --tape-ink:#4A3A12;
+  --band:#141012; --band-ink:#FFF4F8; --band-muted:#D9C8CF; --band-rasp:#FF5C94;
+  --display:"Gloock", "Didot", Georgia, serif;
+  --body:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141012; --card:#1D171A; --ink:#F7EEF2; --muted:#C4B5BC; --line:#34282E; --tint:#2A1820;
+  --rasp:#FF5C94; --rasp-soft:#5A2238; --on-rasp:#1A0610; --tape:#4A3D1C; --tape-ink:#FFF0C9;
+  --band:#0A0809; --band-ink:#FFF4F8; --band-muted:#D9C8CF; --band-rasp:#FF5C94; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141012; --card:#1D171A; --ink:#F7EEF2; --muted:#C4B5BC; --line:#34282E; --tint:#2A1820;
+  --rasp:#FF5C94; --rasp-soft:#5A2238; --on-rasp:#1A0610; --tape:#4A3D1C; --tape-ink:#FFF0C9;
+  --band:#0A0809; --band-ink:#FFF4F8; --band-muted:#D9C8CF; --band-rasp:#FF5C94; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.inner{max-width:1080px;margin:0 auto;padding-left:max(18px, env(safe-area-inset-left, 0px));padding-right:max(18px, env(safe-area-inset-right, 0px))}
+a{color:inherit;text-decoration-color:var(--rasp);text-decoration-thickness:1.5px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--rasp);outline-offset:3px;border-radius:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.r{color:var(--rasp)}
+p{margin:0}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
+header.top .name{font-family:var(--display);font-size:22px}
+header.top nav{display:flex;gap:22px}
+header.top nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+header.top nav a:hover{color:var(--rasp)}
+
+/* intro with the flight path behind the name */
+.intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;padding-block:20px 30px}
+.flight{position:relative}
+.flight .txt{position:relative}
+.intro h1{font-size:clamp(46px,6.4vw,80px)}
+.intro .who{font-size:19px;margin-top:18px;max-width:22em}
+.cluster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:118px;grid-auto-flow:dense;gap:10px}
+.tile{position:relative;border:0;padding:0;background:var(--tint);border-radius:4px;overflow:visible;cursor:zoom-in;font:inherit;color:inherit}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.tile.big{grid-column:span 2;grid-row:span 3}
+.tile.tall{grid-row:span 2}
+.tile .tape{position:absolute;left:8px;bottom:-8px;background:var(--tape);color:var(--tape-ink);font-size:13px;font-weight:600;padding:3px 9px;transform:rotate(-2deg);box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:nowrap}
+.tile:hover img{filter:brightness(1.04)}
+
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:8px;max-width:min(560px,92vw);width:100%}
+dialog::backdrop{background:rgba(20,16,18,.6)}
+dialog img{width:100%;max-height:70vh;object-fit:contain;background:var(--tint);border-radius:8px 8px 0 0}
+dialog .cap{padding:16px 18px 6px;font-size:17px}
+dialog .row{display:flex;justify-content:flex-end;padding:6px 12px 14px}
+dialog button{font:inherit;font-weight:600;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+
+/* the path so far */
+.trail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:34px;position:relative}
+.trail::before{content:"";position:absolute;left:6px;right:6px;top:6px;border-top:1.5px solid var(--rasp-soft)}
+.trail div{position:relative;padding-top:24px;font-size:15px}
+.trail div::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--rasp);border:2px solid var(--rasp)}
+.trail div.open::before{background:var(--paper)}
+.trail div.open{color:var(--rasp)}
+.trail b{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink)}
+.trail .open b{color:var(--rasp)}
+
+section{padding-block:76px 8px}
+.sh{margin-bottom:22px}
+.sh h2{font-size:clamp(36px,5vw,56px)}
+
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding-block:40px;border-top:1px solid var(--line)}
+.proj.flip > .pics{order:2}
+.proj.wide{grid-template-columns:minmax(0,1fr);gap:22px}
+.proj h3{font-size:clamp(30px,3.6vw,42px)}
+.proj .one{font-size:18px;margin-top:8px;color:var(--muted)}
+.proj .body{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.pics figure{margin:0;display:flex;flex-direction:column;gap:5px}
+.pics img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;background:var(--tint)}
+.pics.one-up{grid-template-columns:minmax(0,1fr)}
+.pics.one-up img{aspect-ratio:4/5}
+.pics figcaption{font-size:13.5px;color:var(--muted)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+
+/* robotic hand: a picture timeline */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;min-width:0}
+.strip::before{content:"";position:absolute;left:6px;right:6px;top:6px;border-top:1.5px solid var(--rasp-soft)}
+.strip figure{margin:0;position:relative;padding-top:26px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.strip figure::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--rasp)}
+.strip img,.strip video{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:var(--tint)}
+.strip .clean img{object-fit:contain;background:transparent;mix-blend-mode:multiply}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .strip .clean img{mix-blend-mode:normal;background:#fff}}
+:root[data-theme="dark"] .strip .clean img{mix-blend-mode:normal;background:#fff}
+.did{font-size:17px;max-width:46em}
+.rca{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.rca li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;position:relative}
+.rca li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--rasp);font-weight:700;background:var(--paper);line-height:1;padding:2px}
+.rca span{display:block;font-family:var(--display);font-size:21px;color:var(--rasp);margin-bottom:4px}
+.rca p{font-size:15.5px}
+.rca b{color:var(--rasp)}
+@media (max-width:900px){.rca{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rca li::after{display:none}}
+@media (max-width:620px){.rca{grid-template-columns:minmax(0,1fr)}}
+.strip figcaption{font-family:var(--display);font-size:20px;line-height:1.1}
+.strip a{position:relative;display:block;text-decoration:none}
+.strip .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--rasp);color:var(--on-rasp);display:grid;place-items:center;font-size:20px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{font-size:14.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--tint);color:var(--ink)}
+
+/* tracker */
+.track{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.track li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;position:relative;padding-bottom:16px}
+.track li::before{content:"";position:absolute;left:10px;top:20px;bottom:-2px;border-left:2px solid var(--rasp-soft)}
+.track li:last-child::before{display:none}
+.track .dot{width:22px;height:22px;border-radius:50%;background:var(--rasp);color:var(--on-rasp);display:grid;place-items:center;font-size:12px;font-weight:700;position:relative;z-index:1}
+.track li.now .dot{background:var(--paper);border:2px solid var(--rasp);color:var(--rasp)}
+.track b{font-weight:600}
+.track small{display:block;font-size:14.5px;color:var(--muted)}
+.track li.now b::after{content:"  in progress";font-size:12.5px;font-weight:700;color:var(--rasp);letter-spacing:.03em}
+
+/* servo rig: one line, details on click */
+.more{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.more summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:22px;color:var(--rasp);line-height:1}
+.more[open] summary::after{content:"–"}
+.more .in{padding:2px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.more ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15.5px}
+.qa .q{font-family:var(--display);font-size:22px;line-height:1.2}
+.qa .a{font-size:16px}
+.qa .a b{color:var(--rasp)}
+.bars{display:flex;flex-direction:column;gap:8px;margin:4px 0}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.bar .t{height:26px}
+.bar .f{height:100%;border-radius:4px;display:flex;align-items:center;font-weight:700;font-size:14px}
+.bar .f.hot{background:var(--rasp);color:var(--on-rasp);justify-content:flex-end;padding-right:10px}
+.bar .f.cool{background:var(--rasp-soft);color:var(--ink);padding-left:10px;min-width:62px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink)}
+.btns a.solid{background:var(--rasp);border-color:var(--rasp);color:var(--on-rasp)}
+
+/* receipt */
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 22px 18px;max-width:380px;
+  -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/16px 100% repeat-x;padding-bottom:28px}
+.receipt .hd{text-align:center;font-family:var(--display);font-size:22px}
+.receipt .sub{text-align:center;font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.receipt .ln{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:15.5px}
+.receipt .ln span:last-child{color:var(--rasp);font-weight:700}
+.receipt .tot{display:flex;justify-content:space-between;padding-top:10px;margin-top:4px;border-top:1.5px solid var(--ink);font-weight:700}
+.receipt .ty{text-align:center;font-size:13.5px;color:var(--muted);margin-top:12px}
+
+/* route card */
+.routecard{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:15.5px}
+.routecard th,.routecard td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.routecard th{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:var(--tint)}
+.routecard td:first-child{font-weight:700;color:var(--rasp);white-space:nowrap;width:56px}
+.routecard td b{color:var(--rasp)}
+
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1.5px solid var(--ink)}
+.also div{padding:16px 0;border-bottom:1px solid var(--line)}
+.also h3{font-size:22px}
+.also p{font-size:15.5px;color:var(--muted);margin-top:4px}
+.also .links{font-size:15px;margin-top:6px}
+
+.cv{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:28px 30px;background:var(--tint);border-radius:10px}
+.cv h2{font-size:clamp(34px,4.4vw,48px)}
+.cv p{margin-top:8px;font-size:17px;color:var(--muted);max-width:30em}
+.contact{margin-top:96px;background:var(--band);color:var(--band-ink);padding-block:60px 68px}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:end}
+.contact h2{font-size:clamp(38px,5vw,60px)}
+.contact h2 .r{color:var(--band-rasp)}
+.contact p{color:var(--band-muted);margin-top:14px;font-size:18px;max-width:30em}
+.contact p b{color:var(--band-ink);font-weight:600}
+.contact .links{flex-direction:column;gap:10px;font-size:19px}
+.contact a{color:var(--band-ink);text-decoration-color:var(--band-rasp)}
+
+@media (max-width:900px){
+  .intro,.proj,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .proj.flip > .pics{order:0}
+  .trail{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+  .trail::before{display:none}
+}
+@media (max-width:620px){
+  .cluster{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}
+  .tile.big{grid-row:span 2}
+  .trail{grid-template-columns:minmax(0,1fr);gap:4px}
+  .trail::before{display:block;left:6px;right:auto;top:6px;bottom:6px;border-top:0;border-left:1.5px solid var(--rasp-soft)}
+  .trail div{padding:0 0 12px 26px}
+  .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .strip figure{scroll-snap-align:start}
+  .strip::before{right:auto;width:calc(62% * 5 + 56px)}
+  .also{grid-template-columns:minmax(0,1fr)}
+  .bar{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:58px 8px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tile{transition:transform .2s ease}
+  .tile:hover{transform:translateY(-3px) rotate(-.5deg)}
+}
+</style>
+</head>
+<body>
+<div class="inner">
+<header class="top">
+  <div class="name">Sneha Chandrasekaran</div>
+  <nav aria-label="Sections"><a href="#me">Me</a><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="intro" id="me">
+  <div class="flight">
+    <div class="txt">
+      <h1>Hi, I'm <span class="r">Sneha</span>.</h1>
+      <p class="who">Mechanical engineer. I like making things, figuring out how they work, and learning as I go.</p>
+    </div>
+  </div>
+  <div class="cluster" aria-label="Photos of me and things I've made">
+    <button class="tile big" data-cap="Anna University rank certificate. I was also our valedictorian."><img src="img/sneha.jpg" alt="Sneha holding her rank certificate"><span class="tape">Valedictorian</span></button>
+    <button class="tile tall" data-cap="The tendon-driven robotic hand I built at ASU."><img src="img/hand-v2.jpg" alt="Robotic hand with tendons running to servos"><span class="tape">Robotics</span></button>
+    <button class="tile tall" data-cap="A painting I made of the Eiffel Tower at night."><img src="img/painting-eiffel.jpg" alt="Painting of the Eiffel Tower at night"><span class="tape">Artist</span></button>
+    <button class="tile" data-cap="The planner I designed for The Beyond Space, the brand I co-founded in college."><img src="img/planner.jpg" alt="The Beyond Space planner"><span class="tape">Co-founder</span></button>
+    <button class="tile" data-cap="Early Dewby band prototypes on my desk."><img src="img/dewby-band.jpg" alt="Dewby band prototypes"><span class="tape">Product design</span></button>
+    <button class="tile tall" data-cap="I love designing random stuff and experimenting with it."><img src="img/painted-print.jpg" alt="A hand-painted 3D-printed object with flowers"><span class="tape">Making</span></button>
+    <button class="tile tall" data-cap="From a window seat."><img src="img/travel-wing.webp" alt="Airplane wing over the water at sunset"><span class="tape">Travel</span></button>
+    <button class="tile" data-cap="Reading and growing."><img src="img/book.jpg" alt="Atomic Habits book"><span class="tape">Reading</span></button>
+    <button class="tile" data-cap="I bake too."><img src="img/baking.jpg" alt="A loaf cake in a baking tin"><span class="tape">Baking</span></button>
+    <button class="tile" data-cap="Dinner I cooked."><img src="img/cooking.jpg" alt="A plate of rice, chicken and zucchini"><span class="tape">Cooking</span></button>
+    <button class="tile" data-cap="The SO-101 arm I used to test servos."><img src="img/so101-arm.jpg" alt="SO-101 robot arm"><span class="tape">Test rig</span></button>
+  </div>
+</div>
+
+<div class="trail" aria-label="My path so far">
+  <div><b>2020</b>Co-founded a planner brand</div>
+  <div><b>2023</b>B.E. Mechanical, valedictorian</div>
+  <div><b>2023–24</b>Manufacturing internship</div>
+  <div><b>Aug 2024</b>Chennai to Tempe for my M.S.</div>
+  <div><b>2026</b>M.S. at ASU, 3.93. Joined Dewby</div>
+  <div class="open"><b>Next</b>The most interesting problem I haven't met yet</div>
+</div>
+
+<main>
+<section id="work" aria-labelledby="work-h">
+  <div class="sh"><h2 id="work-h">Things I've <span class="r">made</span></h2></div>
+
+  <article class="proj wide">
+    <div><h3>Robotic hand</h3><p class="one">15 DOF, tendon-driven and 3D printed. Built at the IRIS Lab, ASU.</p></div>
+    <div class="strip" aria-label="Robotic hand, start to now">
+      <figure><video src="img/hand-v1.mp4" poster="img/hand-v1-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="V1 hand copying a human hand through a webcam"></video><figcaption>v1</figcaption></figure>
+      <figure><img src="img/broken-parts.jpg" alt="Broken printed finger parts" loading="lazy"><figcaption>What broke</figcaption></figure>
+      <figure class="clean"><img src="img/hand-cad.jpg" alt="V2 hand CAD model" loading="lazy"><figcaption>v2 CAD</figcaption></figure>
+      <figure class="clean"><img src="img/fea-weakspot.jpg" alt="FEA stress plot at the tendon anchor" loading="lazy"><figcaption>FEA</figcaption></figure>
+      <figure><img src="img/hand-v2.jpg" alt="Assembled v2 robotic hand" loading="lazy"><figcaption>v2, assembled</figcaption></figure>
+    </div>
+    <p class="did">I designed it, printed it, watched it break, and rebuilt it close to ten times. Then I used FEA to find the weak spot and set safe tendon limits.</p>
+    <div class="skills" aria-label="Skills used">
+      <span>Rapid prototyping</span><span>SolidWorks</span><span>ANSYS FEA</span><span>Design for 3D printing</span><span>Tendon routing</span><span>Ball-bearing joints</span><span>Servo testing</span><span>Python + MediaPipe</span>
+    </div>
+    <div class="links"><a href="https://www.youtube.com/watch?v=SHzKxwn1ENc" target="_blank" rel="noopener">Watch v1 ↗</a><a href="https://www.linkedin.com/posts/sneha-chandrasekaran_dexterousmanipulation-buildinpublic-roboticmanipulators-ugcPost-7476520224444268544-OQ3Y" target="_blank" rel="noopener">v2 post ↗</a></div>
+  </article>
+
+  <article class="proj flip">
+    <div class="pics one-up"><figure><img src="img/dewby-band.jpg" alt="Dewby band and housing prototypes" loading="lazy"><figcaption>Band and housing prototypes</figcaption></figure></div>
+    <div class="body">
+      <div><h3>Dewby</h3><p class="one">A screenless AI wearable band. I'm the founding product engineer.</p></div>
+      <ol class="track" aria-label="Where Dewby is">
+        <li><span class="dot">✓</span><b>Sketches</b></li>
+        <li><span class="dot">✓</span><b>CAD</b></li>
+        <li><span class="dot">✓</span><b>3D-printed prototypes</b></li>
+        <li><span class="dot">✓</span><div><b>User testing</b><small>Including a senior TPM at Tesla</small></div></li>
+        <li class="now"><span class="dot">•</span><b>Production quotes with manufacturers in China</b></li>
+      </ol>
+      <div class="links"><a href="https://heydewby.com/" target="_blank" rel="noopener">heydewby.com ↗</a></div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="pics">
+      <figure><img src="img/so101-arm.jpg" alt="SO-101 arm test rig" loading="lazy"><figcaption>The rig</figcaption></figure>
+      <figure><img src="img/servo-rig.jpg" alt="Ten servos before testing" loading="lazy"><figcaption>10 servos, 200 cycles each</figcaption></figure>
+    </div>
+    <div class="body">
+      <div><h3>Servo test rig</h3><p class="one">I built an automated rig in Python that cycles servos and logs everything, so I'd know what to trust before it went into the hand.</p></div>
+      <details class="more">
+        <summary>How it went</summary>
+        <div class="in">
+          <ul>
+            <li>10 servos, 200 cycles each, every unit traced</li>
+            <li>Logged position, current, load, voltage and temperature</li>
+            <li>A randomized 2³ DOE to separate the servo from the load</li>
+          </ul>
+          <div class="qa">
+            <p class="q">Does the servo matter, or the load?</p>
+            <div class="bars" aria-label="Position error">
+              <div class="bar"><span>250 g load</span><div class="t"><div class="f hot" style="width:100%">1.55°</div></div></div>
+              <div class="bar"><span>Swapping servos</span><div class="t"><div class="f cool" style="width:11.6%">0.18°</div></div></div>
+            </div>
+            <p class="a"><b>The load, by about 9×.</b></p>
+          </div>
+          <div class="qa">
+            <p class="q">+20 °C in 1.5 seconds?</p>
+            <p class="a">That would need ~190× the power the servo drew. <b>Bad data.</b> I kept the 70 °C stop.</p>
+          </div>
+        </div>
+      </details>
+      <div class="btns"><a class="solid" href="https://lnkd.in/p/gnUz7-CG" target="_blank" rel="noopener">Watch the demo ↗</a><a href="https://github.com/schan168/SO-101-Manufacturing-test-" target="_blank" rel="noopener">See the code ↗</a></div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="pics one-up"><figure><img src="img/planner.jpg" alt="The Beyond Space planner" loading="lazy"><figcaption>The 2023 planner</figcaption></figure></div>
+    <div class="body">
+      <div><h3>The Beyond Space</h3><p class="one">A planner brand I co-founded in college.</p></div>
+      <div class="receipt" aria-label="What I did">
+        <div class="hd">The Beyond Space</div>
+        <div class="sub">2020 – 2022 · Co-founder and CEO</div>
+        <div class="ln"><span>Product design</span><span>✓</span></div>
+        <div class="ln"><span>Packaging</span><span>✓</span></div>
+        <div class="ln"><span>Suppliers</span><span>✓</span></div>
+        <div class="ln"><span>Manufacturing</span><span>✓</span></div>
+        <div class="tot"><span>Result</span><span>Profitable, ~2× return</span></div>
+        <div class="ty">Thank you for shopping</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj wide intern">
+    <div><h3>Manufacturing internship</h3><p class="one">Progressive Industries, Chennai · Nov 2023 – Mar 2024. I documented the manual machining cell's cycle times, and found why its cuts were going out of spec.</p></div>
+    <ol class="rca" aria-label="Root cause analysis">
+      <li><span>Problem</span><p>Sawn parts failed <b>parallelism</b>: up to a 1° taper, about 2.6 mm across a 155 mm heat sink.</p></li>
+      <li><span>Root cause</span><p>Stock was clamped about 70 mm off the blade's center, so the blade loaded unevenly and drifted.</p></li>
+      <li><span>Cost</span><p>I measured the waste for every material in the cell: about <b>10%</b> of aluminium sheet and <b>25%</b> of brass bar.</p></li>
+      <li><span>Outcome</span><p>I flagged the setup to the team with the waste numbers behind it: center the stock under the blade.</p></li>
+    </ol>
+    <div class="skills" aria-label="Skills used"><span>Root cause analysis</span><span>GD&amp;T</span><span>Cycle time studies</span><span>Process documentation</span></div>
+  </article>
+</section>
+
+<section aria-labelledby="also-h">
+  <div class="sh"><h2 id="also-h">Also</h2></div>
+  <div class="also">
+    <div><h3>Gesture and voice robot</h3><p>Wave at it or talk to it. ROS2, MediaPipe, an LLM.</p><div class="links"><a href="https://github.com/schan168/gesture_voice_robot_control" target="_blank" rel="noopener">Code ↗</a><a href="https://www.youtube.com/watch?v=CPKC_sgmROA" target="_blank" rel="noopener">Video ↗</a></div></div>
+    <div><h3>FEM solvers from scratch</h3><p>Four element types in MATLAB, within 3–5% of ABAQUS.</p></div>
+    <div><h3>Joint control with backlash</h3><p>Nonlinear MPC: 3.5% overshoot, 0.88 s settling.</p><div class="links"><a href="https://github.com/schan168/Backlash_compensation_NMPC" target="_blank" rel="noopener">Code ↗</a><a href="https://www.youtube.com/watch?v=lLwK9XnWTt4" target="_blank" rel="noopener">Video ↗</a></div></div>
+    <div><h3>UAV path planning</h3><p>A*, MPC and a learned model to avoid moving things.</p><div class="links"><a href="https://github.com/schan168/UAV_path_planning" target="_blank" rel="noopener">Code ↗</a><a href="https://www.youtube.com/watch?v=LV8_LI-iDgY" target="_blank" rel="noopener">Video ↗</a></div></div>
+  </div>
+</section>
+
+<section id="resume" aria-labelledby="resume-h">
+  <div class="cv">
+    <div>
+      <h2 id="resume-h">Resume</h2>
+      <p>All of this on one page, plus my coursework, research and published paper.</p>
+    </div>
+    <div class="btns"><a class="solid" href="Sneha_Chandrasekaran_Resume.pdf" target="_blank" rel="noopener">Open my resume (PDF) ↗</a></div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer class="contact" id="contact">
+  <div class="inner grid">
+    <div>
+      <h2>What should I build <span class="r">next?</span></h2>
+      <p>I'm looking for <b>mechanical design</b> or <b>early-career mechanical engineering</b> roles, anywhere in the US. If your team designs things and then makes them real, I'd love to talk.</p>
+    </div>
+    <div class="links">
+      <a href="mailto:sneha292k1@gmail.com">sneha292k1@gmail.com</a>
+      <a href="Sneha_Chandrasekaran_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="https://www.linkedin.com/in/sneha-chandrasekaran" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/schan168" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Photo">
+  <img id="zoom-img" src="" alt="">
+  <p class="cap" id="zoom-cap"></p>
+  <div class="row"><button id="zoom-close" type="button">Close</button></div>
+</dialog>
+
+<script>
+(function(){
+  var d=document.getElementById('zoom'), im=document.getElementById('zoom-img'), cap=document.getElementById('zoom-cap');
+  document.querySelectorAll('.tile[data-cap]').forEach(function(t){
+    t.addEventListener('click',function(){
+      var src=t.querySelector('img');
+      im.src=src.getAttribute('src'); im.alt=src.getAttribute('alt')||'';
+      cap.textContent=t.getAttribute('data-cap');
+      if(d.showModal){d.showModal();}else{d.setAttribute('open','');}
+    });
+  });
+  function close(){ if(d.close){d.close();}else{d.removeAttribute('open');} }
+  document.getElementById('zoom-close').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+})();
+</script>
+</body>
+</html>
